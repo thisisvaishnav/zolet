@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Zolet
 
-## Getting Started
+Zolet is a read-only wallet studio built with Next.js 14 App Router. It lets users generate mnemonic seed phrases locally, derive coordinated Solana and Ethereum wallets, and inspect native/token balances through configurable RPC gateways.
 
-First, run the development server:
+### Tech stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Next.js 14 (App Router, TypeScript)
+- Tailwind CSS v4
+- Custom RPC layer for Solana + Ethereum
+- Jest + Testing Library
+
+### Prerequisites
+
+Create a `.env.local` file based on `.env.example` with RPC endpoints that have read access:
+
+```
+SOLANA_RPC_URL=...
+ETHEREUM_RPC_URL=...
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+These endpoints are only used server-side to fetch balances via JSON-RPC.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Development workflow
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install        # install dependencies
+npm run dev        # start Next.js locally
+npm run lint       # run next lint
+npm run test       # run Jest test suite
+npm run format     # format with Prettier
+```
 
-## Learn More
+### Project map
 
-To learn more about Next.js, take a look at the following resources:
+- `app/page.tsx` – landing page + narrative
+- `app/seed/page.tsx` – seed lab, mnemonic controls
+- `app/wallets/page.tsx` – wallet radar + balance surfaces
+- `app/api/balances/route.ts` – RPC proxy for Solana/Ethereum
+- `lib/` – seed utilities, derivation helpers, RPC clients, hooks
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Testing
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Jest is configured via `jest.config.ts` with a jsdom environment. Add component or lib tests under `__tests__/` or alongside the source files.
 
-## Deploy on Vercel
+### Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app is a standard Next.js project and can deploy to any platform that supports `next build`. Remember to provide the RPC environment variables in your hosting dashboard.
