@@ -1,5 +1,5 @@
 import { generateMnemonic } from "@scure/bip39";
-import { english } from "@scure/bip39/wordlists/english";
+import { wordlist } from "@scure/bip39/wordlists/english.js";
 
 type WordCount = 12 | 24;
 
@@ -10,7 +10,7 @@ const STRENGTH_MAP: Record<WordCount, number> = {
 
 export function createSeedPhrase(wordCount: WordCount = 12) {
   const strength = STRENGTH_MAP[wordCount];
-  return generateMnemonic(english, strength);
+  return generateMnemonic(wordlist, strength);
 }
 
 export function splitPhrase(phrase: string) {
